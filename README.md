@@ -42,7 +42,7 @@ All features are toggled via `plugins.entries.1claw.config.features`. Auth uses 
 | **Human Factor Auth** | N/A for agent keys; treasury HFA is human-only (`@1claw/wallet-react`). |
 | **Guardrail governance** | Execution intents honor shadow/enforce; widening guardrails requires human `policy_change` approval. |
 
-Pin `@1claw/openclaw-plugin@0.57.0` with Vault API / MCP **0.58.0** for full platform parity. For Safe account tools, use `@1claw/sdk`, `@1claw/cli`, or `@1claw/mcp`.
+The plugin talks to the Vault API directly (no `@1claw/sdk` dependency). For Safe account tools, self-custody (2-of-3) wallets and treasury flows, use `@1claw/sdk`, `@1claw/cli`, or `@1claw/mcp`.
 
 ---
 

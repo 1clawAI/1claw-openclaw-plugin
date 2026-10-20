@@ -466,10 +466,10 @@ All methods return `Promise<OneclawResponse<T>>`. Access via `client.<resource>.
 
 | Resource  | Method                                                                                                       | Description                            |
 | --------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| `vaults`  | `create({ name, description? })`                                                                             | Create vault                           |
-| `vaults`  | `get(vaultId)`                                                                                               | Get vault                              |
-| `vaults`  | `list()`                                                                                                     | List vaults                            |
-| `vaults`  | `delete(vaultId)`                                                                                            | Delete vault                           |
+| `vault`   | `create({ name, description? })`                                                                             | Create vault                           |
+| `vault`   | `get(vaultId)`                                                                                               | Get vault                              |
+| `vault`   | `list()`                                                                                                     | List vaults                            |
+| `vault`   | `delete(vaultId)`                                                                                            | Delete vault                           |
 | `secrets` | `set(vaultId, key, value, { type?, metadata?, expires_at?, max_access_count? })`                             | Store/update secret                    |
 | `secrets` | `get(vaultId, key)`                                                                                          | Read secret (decrypted)                |
 | `secrets` | `list(vaultId, prefix?)`                                                                                     | List secret metadata                   |
