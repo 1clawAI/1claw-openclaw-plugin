@@ -424,22 +424,9 @@ Base URL: `https://api.1claw.co`. All authenticated endpoints require `Authoriza
 | `POST` | `/v1/agents/{id}/transactions/simulate`        | Simulate single transaction                                                                       |
 | `POST` | `/v1/agents/{id}/transactions/simulate-bundle` | Simulate transaction bundle                                                                       |
 
-### Audit
+### Audit and billing (human only)
 
-| Method | Path                                                  | Description        |
-| ------ | ----------------------------------------------------- | ------------------ |
-| `GET`  | `/v1/audit/events?limit=N&action=...&from=...&to=...` | Query audit events |
-
-### Billing
-
-| Method  | Path                               | Description                                |
-| ------- | ---------------------------------- | ------------------------------------------ |
-| `GET`   | `/v1/billing/subscription`         | Subscription status, usage, credit balance |
-| `GET`   | `/v1/billing/credits/balance`      | Credit balance + expiring credits          |
-| `GET`   | `/v1/billing/credits/transactions` | Credit transaction ledger                  |
-| `PATCH` | `/v1/billing/overage-method`       | Set overage method (`credits` or `x402`)   |
-| `GET`   | `/v1/billing/usage`                | Usage summary (current month)              |
-| `GET`   | `/v1/billing/history`              | Usage event history                        |
+The org audit trail (`/v1/audit/*`) and billing (`/v1/billing/*`) refuse agent tokens with 403. Do not call them with your agent credentials; if the user asks about audit history, spend or credits, tell them to check the dashboard or use their own user token.
 
 ### Chains
 
@@ -454,9 +441,8 @@ Base URL: `https://api.1claw.co`. All authenticated endpoints require `Authoriza
 | ------------------ | ------------------------------ | -------------------------------------------------- |
 | `GET`              | `/v1/health`                   | Health check → `{ status, service, version }`      |
 | `GET`              | `/v1/health/hsm`               | HSM health → `{ status, hsm_provider, connected }` |
-| `POST/GET/DELETE`  | `/v1/auth/api-keys[/{id}]`     | Manage personal API keys                           |
-| `GET/POST/DELETE`  | `/v1/security/ip-rules[/{id}]` | Manage IP allowlist/blocklist                      |
-| `GET/PATCH/DELETE` | `/v1/org/members[/{id}]`       | Manage org members                                 |
+
+Personal API keys (`/v1/auth/api-keys`), IP rules (`/v1/security/ip-rules`) and org members (`/v1/org/members`) are managed by humans; agent tokens get 403.
 
 ---
 
@@ -498,9 +484,9 @@ All methods return `Promise<OneclawResponse<T>>`. Access via `client.<resource>.
 | `sharing` | `accept(shareId)`                                                                                            | Accept inbound share                   |
 | `sharing` | `decline(shareId)`                                                                                           | Decline inbound share                  |
 | `sharing` | `revoke(shareId)`                                                                                            | Revoke outbound share                  |
-| `audit`   | `query({ action?, actor_id?, from?, to?, limit?, offset? })`                                                 | Query audit events                     |
-| `billing` | `usage()`                                                                                                    | Current month usage                    |
-| `billing` | `history(limit?)`                                                                                            | Usage event history                    |
+| `audit`   | `query({ action?, actor_id?, from?, to?, limit?, offset? })`                                                 | Query audit events (human token only)  |
+| `billing` | `usage()`                                                                                                    | Current month usage (human token only) |
+| `billing` | `history(limit?)`                                                                                            | Usage event history (human token only) |
 | `auth`    | `login({ email, password })`                                                                                 | Human login                            |
 | `auth`    | `agentToken({ agent_id, api_key })`                                                                          | Agent JWT exchange                     |
 | `auth`    | `logout()`                                                                                                   | Revoke token                           |
@@ -783,7 +769,7 @@ When many agents operate in the same organization:
 - **Vault binding:** Set `vault_ids` on each agent to restrict JWT scope beyond what policies allow.
 - **Token TTL:** Shorten to 5 min for ephemeral tasks (`token_ttl_seconds: 300`), keep default 1h for long-running agents.
 - **Transaction guardrails:** Apply `tx_max_value`, `tx_daily_limit`, and `tx_allowed_chains` to all Intents API agents.
-- **Monitoring:** Filter the audit log by agent ID to track per-agent activity. Use `billing usage` to monitor org-wide consumption.
+- **Monitoring (humans):** Filter the audit log by agent ID to track per-agent activity, and use `billing usage` for org-wide consumption. Both need a human token; agent tokens get 403.
 
 ---
 
