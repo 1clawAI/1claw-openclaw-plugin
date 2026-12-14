@@ -132,4 +132,4 @@ git clone --recurse-submodules https://github.com/1clawAI/1claw.git
 
 ## License
 
-MIT © [1claw](https://1claw.co)
+MIT © [1Claw Enterprises, Inc.](https://1claw.co)
